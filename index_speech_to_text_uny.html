@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <!-- Standalone version cleaned from Canva-specific internal SDKs -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Speech-to-Text | E-Module Ekosistem</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #073b75;
+      --blue: #0b68bc;
+      --sky: #eaf6ff;
+      --green: #198754;
+      --yellow: #f7c948;
+      --ink: #12304b;
+      --muted: #5e7489;
+      --line: #d7e6f2;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 100%;
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background: #f7fbff;
+    }
+
+    .app-shell {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 92% 3%, rgba(128, 202, 255, .32), transparent 21rem),
+        linear-gradient(180deg, #fafdff 0%, #f2f9ff 100%);
+    }
+
+    .content-width { width: 100%; max-width: 1180px; margin: 0 auto; }
+    .soft-card {
+      border: 1px solid var(--line);
+      box-shadow: 0 14px 32px rgba(23, 80, 122, .09);
+    }
+
+    .microphone-orb {
+      box-shadow: 0 0 0 11px rgba(25, 135, 84, .10), 0 14px 24px rgba(10, 104, 188, .18);
+    }
+
+    .listening .microphone-orb {
+      animation: breathe 1.4s infinite ease-in-out;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 11px rgba(25,135,84,.10), 0 14px 24px rgba(10,104,188,.18); }
+      50% { transform: scale(1.07); box-shadow: 0 0 0 18px rgba(25,135,84,.14), 0 16px 30px rgba(10,104,188,.25); }
+    }
+
+    .wave-dot { animation: pulseDot 1.5s infinite; }
+    .wave-dot:nth-child(2) { animation-delay: .2s; }
+    .wave-dot:nth-child(3) { animation-delay: .4s; }
+    @keyframes pulseDot {
+      0%,100% { transform: scale(.7); opacity: .45; }
+      50% { transform: scale(1); opacity: 1; }
+    }
+
+    #transcript-output {
+      font-size: 22px;
+      line-height: 1.75;
+      min-height: 210px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .focus-ring:focus-visible {
+      outline: 3px solid #f7c948;
+      outline-offset: 3px;
+    }
+
+    .flow-arrow {
+      color: #63a7d9;
+      flex: 0 0 auto;
+    }
+
+    @media (max-width: 640px) {
+      #transcript-output { min-height: 180px; font-size: 20px; }
+    }
+  </style>
+  
+  
+ </head>
+ <body data-template-id="__page-root" style="background: rgb(247, 251, 255);">
+  <div class="app-shell">
+   <header class="w-full border-b border-sky-100 bg-white/90 backdrop-blur">
+    <div class="content-width flex items-center gap-3 px-4 py-4 sm:px-6">
+     <img data-template-id="uny-logo-header" loading="lazy" class="canva-image h-12 w-12 shrink-0 rounded-xl object-contain bg-white p-1 shadow-md" src="https://uny.ac.id/sites/default/files/inline-images/logo-uny.png" alt="Logo resmi Universitas Negeri Yogyakarta">
+     <div class="min-w-0">
+      <p data-template-id="university-name" class="canva-text m-0 text-sm font-extrabold tracking-wide text-[#073b75] sm:text-base" style="color: rgb(7, 59, 117); font-weight: 800; font-style: normal; font-size: 16px;">UNIVERSITAS NEGERI YOGYAKARTA</p>
+      <p data-template-id="module-name" class="canva-text m-0 mt-0.5 text-xs font-semibold text-[#198754] sm:text-sm" style="color: rgb(25, 135, 84); font-weight: 700; font-style: normal; font-size: 14px;">E-MODULE EKOSISTEM SMA KELAS X</p>
+     </div>
+    </div>
+   </header>
+   <main class="content-width px-4 pb-12 pt-8 sm:px-6 sm:pt-12">
+    <section data-template-id="hero-section" class="canva-section relative overflow-hidden rounded-[2rem] px-6 py-9 sm:px-10 sm:py-12" style="background: linear-gradient(135deg, rgb(7, 59, 117), rgb(11, 104, 188));">
+     <div class="absolute -right-14 -top-14 h-48 w-48 rounded-full bg-white/10"></div>
+     <div class="absolute bottom-0 right-20 h-20 w-20 rounded-full border-[18px] border-[#f7c948]/80"></div>
+     <div class="relative max-w-3xl"><span data-template-id="language-tag" class="canva-tag inline-flex rounded-full px-3 py-1 text-xs font-extrabold tracking-[.13em]" style="background: rgb(247, 201, 72); color: rgb(87, 61, 0); font-weight: 800; font-style: normal; font-size: 12px; letter-spacing: 0.1rem;">BAHASA INDONESIA</span>
+      <h1 data-template-id="page-title" class="canva-text mt-4 font-extrabold leading-tight" style="color: rgb(255, 255, 255); font-weight: 800; font-style: normal; font-size: 36px; letter-spacing: -0.03rem;">AI SPEECH-TO-TEXT</h1>
+      <h2 data-template-id="hero-subtitle" class="canva-text mt-3 font-bold leading-snug" style="color: rgb(216, 239, 255); font-weight: 700; font-style: normal; font-size: 27px;">Aksesibilitas Pembelajaran untuk Peserta Didik Tunarungu</h2>
+      <p data-template-id="hero-description" class="canva-text mt-4 max-w-2xl leading-relaxed" style="color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 18px; line-height: 1.6;">AI Speech-to-Text membantu mengubah informasi verbal dari guru atau teman menjadi teks secara otomatis sehingga informasi pembelajaran dapat diterima secara visual oleh peserta didik tunarungu.</p>
+     </div>
+    </section>
+    <section class="mt-8" aria-labelledby="transcription-heading">
+     <div data-template-id="transcription-card" id="transcription-card" class="canva-card soft-card rounded-[1.75rem] bg-white p-5 sm:p-8" style="background: rgb(255, 255, 255);">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-start">
+       <div class="flex min-w-0 flex-1 flex-col">
+        <div class="flex flex-wrap items-center gap-4">
+         <div class="microphone-orb flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#198754] text-white"><i data-lucide="mic" width="32" height="32"></i>
+         </div>
+         <div>
+          <h2 id="transcription-heading" data-template-id="transcription-title" class="canva-text m-0 font-extrabold" style="color: rgb(7, 59, 117); font-weight: 800; font-style: normal; font-size: 27px;">🎤 MULAI TRANSKRIPSI</h2>
+          <p data-template-id="transcription-instruction" class="canva-text mt-1 leading-relaxed" style="color: rgb(94, 116, 137); font-weight: 400; font-style: normal; font-size: 16px;">Tekan tombol Mulai Transkripsi, izinkan mikrofon, lalu ucapan akan tampil sebagai teks secara langsung.</p>
+         </div>
+        </div>
+        <div class="mt-6 grid gap-4 sm:grid-cols-2">
+         <div class="flex flex-col gap-2"><button id="start-button" data-template-id="start-button" type="button" class="canva-button focus-ring inline-flex min-h-[64px] items-center justify-center gap-3 rounded-2xl px-5 py-4 text-base font-extrabold shadow-md transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60" style="background: rgb(247, 201, 72); color: rgb(77, 55, 0); font-weight: 800; font-size: 18px;"><i data-lucide="mic" width="27" height="27"></i><span data-template-id="start-label-idle" class="canva-text" style="color: rgb(77, 55, 0); font-weight: 800; font-style: normal; font-size: 18px;">🎤 MULAI TRANSKRIPSI</span><span data-template-id="start-label-active" class="canva-text hidden" style="color: rgb(77, 55, 0); font-weight: 800; font-style: normal; font-size: 18px;">🎙️ SEDANG MENDENGARKAN...</span><span id="active-indicator" class="hidden h-3 w-3 animate-pulse rounded-full bg-[#198754]" aria-label="Mikrofon aktif"></span></button>
+          <p data-template-id="start-help" class="canva-text text-xs font-semibold text-[#5e7489]" style="color: rgb(94, 116, 137); font-weight: 400; font-style: normal; font-size: 18px;">Tekan untuk mulai mengubah suara menjadi teks.</p>
+         </div>
+         <div class="flex flex-col gap-2"><button id="stop-button" data-template-id="stop-button" type="button" class="canva-button focus-ring inline-flex min-h-[64px] items-center justify-center gap-3 rounded-2xl px-5 py-4 text-base font-bold transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60" style="background: rgb(238, 244, 248); color: rgb(37, 75, 104); font-weight: 700; font-size: 16px;"><i data-lucide="square" width="23" height="23"></i><span data-template-id="stop-label" class="canva-text" style="color: rgb(37, 75, 104); font-weight: 700; font-style: normal; font-size: 18px;">⏹ BERHENTI TRANSKRIPSI</span></button>
+          <p data-template-id="stop-help" class="canva-text text-xs font-semibold text-[#5e7489]" style="color: rgb(94, 116, 137); font-weight: 400; font-style: normal; font-size: 18px;">Tekan untuk menghentikan proses transkripsi.</p>
+         </div>
+        </div>
+        <div class="mt-4 rounded-xl border border-sky-100 bg-[#f2f8fc] px-4 py-3" aria-live="polite">
+         <div class="flex items-center gap-2 text-sm font-extrabold text-[#073b75]">
+          <span id="listening-dots" class="hidden items-center gap-1" aria-hidden="true"><span class="wave-dot h-2 w-2 rounded-full bg-[#198754]"></span><span class="wave-dot h-2 w-2 rounded-full bg-[#198754]"></span><span class="wave-dot h-2 w-2 rounded-full bg-[#198754]"></span></span><span id="status-text">⚪ MIKROFON BELUM AKTIF</span>
+         </div>
+         <p data-template-id="status-subtext" id="status-subtext" class="canva-text mt-1 text-xs font-semibold text-[#5e7489]" style="color: rgb(94, 116, 137); font-weight: 400; font-style: normal; font-size: 18px;">Siap mengubah suara menjadi teks.</p>
+        </div>
+        <p id="permission-message" class="hidden mt-3 rounded-xl border border-[#f7c948] bg-[#fff9df] px-4 py-3 text-sm font-medium text-[#765400]" aria-live="polite"></p>
+       </div>
+       <aside class="grid w-full grid-cols-2 gap-3 lg:w-[310px]" aria-label="Informasi transkripsi">
+        <div data-template-id="language-info-card" class="canva-card rounded-2xl p-4" style="background: rgb(239, 248, 255);"><i data-lucide="languages" width="20" height="20" class="text-[#0b68bc]"></i>
+         <p data-template-id="language-info-label" class="canva-text mt-3 font-bold" style="color: rgb(94, 116, 137); font-weight: 700; font-style: normal; font-size: 14px;">Bahasa</p>
+         <p data-template-id="language-info-value" class="canva-text mt-1 font-extrabold" style="color: rgb(7, 59, 117); font-weight: 800; font-style: normal; font-size: 16px;">Indonesia</p>
+        </div>
+        <div data-template-id="status-info-card" class="canva-card rounded-2xl p-4" style="background: rgb(239, 250, 244);"><i data-lucide="radio" width="20" height="20" class="text-[#198754]"></i>
+         <p data-template-id="status-info-label" class="canva-text mt-3 font-bold" style="color: rgb(94, 116, 137); font-weight: 700; font-style: normal; font-size: 14px;">Status Mikrofon</p>
+         <p id="mini-status" class="mt-1 font-extrabold text-[#47657d]">Belum aktif</p>
+        </div>
+        <div data-template-id="duration-info-card" class="canva-card rounded-2xl p-4" style="background: rgb(239, 248, 255);"><i data-lucide="timer" width="20" height="20" class="text-[#0b68bc]"></i>
+         <p data-template-id="duration-info-label" class="canva-text mt-3 font-bold" style="color: rgb(94, 116, 137); font-weight: 700; font-style: normal; font-size: 14px;">Durasi</p>
+         <p id="duration-value" class="mt-1 text-xl font-extrabold text-[#073b75]">00:00</p>
+        </div>
+        <div data-template-id="word-info-card" class="canva-card rounded-2xl p-4" style="background: rgb(239, 250, 244);"><i data-lucide="file-text" width="20" height="20" class="text-[#198754]"></i>
+         <p data-template-id="word-info-label" class="canva-text mt-3 font-bold" style="color: rgb(94, 116, 137); font-weight: 700; font-style: normal; font-size: 14px;">Jumlah Kata</p>
+         <p id="word-count" class="mt-1 text-xl font-extrabold text-[#073b75]">0</p>
+        </div>
+       </aside>
+      </div>
+      <div class="mt-7">
+       <div class="mb-3 flex flex-col gap-4">
+        <h3 data-template-id="transcript-label" class="canva-text font-extrabold" style="color: rgb(7, 59, 117); font-weight: 800; font-style: normal; font-size: 21px;">HASIL TRANSKRIPSI</h3>
+        <div class="rounded-2xl border border-sky-100 bg-[#f7fcff] p-4" aria-label="Pengaturan ukuran teks">
+         <p data-template-id="font-size-title" class="canva-text mb-3 text-sm font-extrabold" style="color: rgb(7, 59, 117); font-weight: 800; font-style: normal; font-size: 18px;">UKURAN TEKS</p>
+         <div class="grid gap-3 sm:grid-cols-3"><button id="decrease-font" data-template-id="decrease-font-button" type="button" class="canva-button focus-ring min-h-[50px] rounded-xl px-3 py-3 text-sm font-extrabold transition hover:-translate-y-0.5" style="background: rgb(238, 244, 248); color: rgb(37, 75, 104); font-weight: 800; font-style: normal; font-size: 18px;">A− PERKECIL</button> <button id="normal-font" data-template-id="normal-font-button" type="button" class="canva-button focus-ring min-h-[50px] rounded-xl px-3 py-3 text-sm font-bold transition hover:-translate-y-0.5" style="background: rgb(238, 244, 248); color: rgb(37, 75, 104); font-weight: 700; font-style: normal; font-size: 18px;">A NORMAL</button> <button id="increase-font" data-template-id="increase-font-button" type="button" class="canva-button focus-ring min-h-[50px] rounded-xl px-3 py-3 text-sm font-extrabold transition hover:-translate-y-0.5" style="background: rgb(238, 244, 248); color: rgb(37, 75, 104); font-weight: 800; font-style: normal; font-size: 18px;">A+ PERBESAR</button>
+         </div>
+         <p data-template-id="font-size-help" class="canva-text mt-2 text-xs font-semibold text-[#5e7489]" style="color: rgb(94, 116, 137); font-weight: 400; font-style: normal; font-size: 18px;">A− = memperkecil teks · A = kembali ke ukuran normal · A+ = memperbesar teks</p>
+        </div>
+       </div>
+       <div class="rounded-2xl border-2 border-dashed border-[#b9d7eb] bg-[#f7fcff] p-5 sm:p-7">
+        <p id="transcript-output" class="m-0 text-[#193b57]" aria-live="polite"></p>
+       </div>
+       <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        <div class="flex flex-col gap-2">
+         <button id="copy-button" data-template-id="copy-button" type="button" class="canva-button focus-ring inline-flex min-h-[56px] items-center justify-center gap-3 rounded-xl px-4 py-3 font-bold transition hover:-translate-y-0.5" style="background: rgb(11, 104, 188); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 18px;">📋 SALIN HASIL TEKS</button>
+         <p data-template-id="copy-help" class="canva-text text-xs font-semibold text-[#5e7489]" style="color: rgb(94, 116, 137); font-weight: 400; font-style: normal; font-size: 18px;">Salin seluruh hasil transkripsi.</p>
+        </div>
+        <div class="flex flex-col gap-2">
+         <button id="clear-button" data-template-id="clear-button" type="button" class="canva-button focus-ring inline-flex min-h-[56px] items-center justify-center gap-3 rounded-xl px-4 py-3 font-bold transition hover:-translate-y-0.5" style="background: rgb(255, 241, 241); color: rgb(168, 46, 46); font-weight: 700; font-style: normal; font-size: 18px;">🗑 HAPUS HASIL TEKS</button>
+         <p data-template-id="clear-help" class="canva-text text-xs font-semibold text-[#5e7489]" style="color: rgb(94, 116, 137); font-weight: 400; font-style: normal; font-size: 18px;">Hapus seluruh hasil transkripsi.</p>
+        </div><span id="toast" class="hidden items-center rounded-xl bg-[#198754] px-4 py-2.5 text-sm font-bold text-white" role="status"></span>
+       </div>
+       <div id="clear-confirmation" class="mt-4 hidden rounded-2xl border border-red-100 bg-[#fff8f8] p-4" role="alertdialog" aria-labelledby="clear-confirm-title">
+        <p data-template-id="clear-confirm-title" id="clear-confirm-title" class="canva-text font-extrabold" style="color: rgb(127, 29, 29); font-weight: 800; font-style: normal; font-size: 18px;">Hapus seluruh hasil transkripsi?</p>
+        <div class="mt-3 flex flex-wrap gap-3">
+         <button data-template-id="clear-cancel-button" id="clear-cancel-button" type="button" class="canva-button focus-ring min-h-[48px] rounded-xl px-5 py-3 font-extrabold" style="background: rgb(238, 244, 248); color: rgb(37, 75, 104); font-weight: 800; font-style: normal; font-size: 18px;">BATAL</button><button data-template-id="clear-confirm-button" id="clear-confirm-button" type="button" class="canva-button focus-ring min-h-[48px] rounded-xl px-5 py-3 font-extrabold" style="background: rgb(255, 225, 225); color: rgb(168, 46, 46); font-weight: 800; font-style: normal; font-size: 18px;">HAPUS</button>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section data-template-id="usage-section" class="canva-section soft-card mt-8 rounded-[1.75rem] bg-white p-6 sm:p-8" style="background: rgb(255, 255, 255);">
+     <div class="max-w-3xl">
+      <span data-template-id="usage-tag" class="canva-tag inline-flex rounded-full px-3 py-1 text-xs font-extrabold tracking-[.13em]" style="background: rgb(234, 246, 255); color: rgb(11, 104, 188); font-weight: 800; font-style: normal; font-size: 12px; letter-spacing: 0.1rem;">PANDUAN SINGKAT</span>
+      <h2 data-template-id="usage-title" class="canva-text mt-3 font-extrabold leading-tight" style="color: rgb(7, 59, 117); font-weight: 800; font-style: normal; font-size: 30px;">CARA PENGGUNAAN AI SPEECH-TO-TEXT</h2>
+      <p data-template-id="usage-intro" class="canva-text mt-2 leading-relaxed" style="color: rgb(69, 101, 126); font-weight: 400; font-style: normal; font-size: 16px;">Ikuti enam langkah sederhana untuk menggunakan fitur ini dengan nyaman.</p>
+     </div>
+     <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <article data-template-id="usage-step-1" class="canva-card rounded-2xl border border-sky-100 bg-[#f7fcff] p-5 shadow-sm" style="background: rgb(247, 252, 255);">
+       <div class="flex items-start justify-between gap-3"><span data-template-id="usage-step-1-number" class="canva-tag flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-extrabold" style="background: rgb(11, 104, 188); color: rgb(255, 255, 255); font-weight: 800; font-style: normal; font-size: 18px;">1</span><span data-template-id="usage-step-1-icon" class="canva-text text-4xl" aria-hidden="true" style="font-weight: 400; font-style: normal; font-size: 18px;">🎤</span>
+       </div>
+       <h3 data-template-id="usage-step-1-title" class="canva-text mt-4 font-extrabold" style="color: rgb(7, 59, 117); font-weight: 800; font-style: normal; font-size: 21px;">Klik Mulai Transkripsi</h3>
+       <p data-template-id="usage-step-1-description" class="canva-text mt-2 text-sm leading-relaxed" style="color: rgb(69, 101, 126); font-weight: 400; font-style: normal; font-size: 14px; line-height: 1.5;">Tekan tombol Mulai Transkripsi untuk mengaktifkan fitur Speech-to-Text.</p>
+      </article>
+      <article data-template-id="usage-step-2" class="canva-card rounded-2xl border border-sky-100 bg-[#f7fcff] p-5 shadow-sm" style="background: rgb(247, 252, 255);">
+       <div class="flex items-start justify-between gap-3"><span data-template-id="usage-step-2-number" class="canva-tag flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-extrabold" style="background: rgb(25, 135, 84); color: rgb(255, 255, 255); font-weight: 800; font-style: normal; font-size: 18px;">2</span><span data-template-id="usage-step-2-icon" class="text-4xl" aria-hidden="true" style="font-weight: 400; font-style: normal; font-size: 18px;">🔓</span>
+       </div>
+       <h3 data-template-id="usage-step-2-title" class="canva-text mt-4 font-extrabold" style="color: rgb(7, 59, 117); font-weight: 800; font-style: normal; font-size: 21px;">Izinkan Akses Mikrofon</h3>
+       <p data-template-id="usage-step-2-description" class="canva-text mt-2 text-sm leading-relaxed" style="color: rgb(69, 101, 126); font-weight: 400; font-style: normal; font-size: 14px; line-height: 1.5;">Jika browser meminta izin menggunakan mikrofon, pilih Izinkan atau Allow.</p>
+      </article>
+      <article data-template-id="usage-step-3" class="canva-card rounded-2xl border border-sky-100 bg-[#f7fcff] p-5 shadow-sm" style="background: rgb(247, 252, 255);">
+       <div class="flex items-start justify-between gap-3"><span data-template-id="usage-step-3-number" class="canva-tag flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-extrabold" style="background: rgb(247, 201, 72); color: rgb(87, 61, 0); font-weight: 800; font-style: normal; font-size: 18px;">3</span><span data-template-id="usage-step-3-icon" class="text-4xl" aria-hidden="true" style="font-weight: 400; font-style: normal; font-size: 18px;">🗣️</span>
+       </div>
+       <h3 data-template-id="usage-step-3-title" class="canva-text mt-4 font-extrabold" style="color: rgb(7, 59, 117); font-weight: 800; font-style: normal; font-size: 21px;">Mulai Berbicara</h3>
+       <p data-template-id="usage-step-3-description" class="canva-text mt-2 text-sm leading-relaxed" style="color: rgb(69, 101, 126); font-weight: 400; font-style: normal; font-size: 14px; line-height: 1.5;">Guru, teman, atau narasumber dapat mulai berbicara dengan suara yang jelas dan tidak terlalu cepat.</p>
+      </article>
+      <article data-template-id="usage-step-4" class="canva-card rounded-2xl border border-sky-100 bg-[#f7fcff] p-5 shadow-sm" style="background: rgb(247, 252, 255);">
+       <div class="flex items-start justify-between gap-3"><span data-template-id="usage-step-4-number" class="canva-tag flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-extrabold" style="background: rgb(11, 104, 188); color: rgb(255, 255, 255); font-weight: 800; font-style: normal; font-size: 18px;">4</span><span data-template-id="usage-step-4-icon" class="text-4xl" aria-hidden="true" style="font-weight: 400; font-style: normal; font-size: 18px;">📝</span>
+       </div>
+       <h3 data-template-id="usage-step-4-title" class="canva-text mt-4 font-extrabold" style="color: rgb(7, 59, 117); font-weight: 800; font-style: normal; font-size: 21px;">Baca Hasil Transkripsi</h3>
+       <p data-template-id="usage-step-4-description" class="canva-text mt-2 text-sm leading-relaxed" style="color: rgb(69, 101, 126); font-weight: 400; font-style: normal; font-size: 14px; line-height: 1.5;">Ucapan akan otomatis diubah menjadi teks dan ditampilkan pada bagian Hasil Transkripsi.</p>
+      </article>
+      <article data-template-id="usage-step-5" class="canva-card rounded-2xl border border-sky-100 bg-[#f7fcff] p-5 shadow-sm" style="background: rgb(247, 252, 255);">
+       <div class="flex items-start justify-between gap-3"><span data-template-id="usage-step-5-number" class="canva-tag flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-extrabold" style="background: rgb(25, 135, 84); color: rgb(255, 255, 255); font-weight: 800; font-style: normal; font-size: 18px;">5</span><span data-template-id="usage-step-5-icon" class="text-4xl" aria-hidden="true" style="font-weight: 400; font-style: normal; font-size: 18px;">🔎</span>
+       </div>
+       <h3 data-template-id="usage-step-5-title" class="canva-text mt-4 font-extrabold" style="color: rgb(7, 59, 117); font-weight: 800; font-style: normal; font-size: 21px;">Sesuaikan Tampilan Teks</h3>
+       <p data-template-id="usage-step-5-description" class="canva-text mt-2 text-sm leading-relaxed" style="color: rgb(69, 101, 126); font-weight: 400; font-style: normal; font-size: 14px; line-height: 1.5;">Gunakan tombol A+ untuk memperbesar teks atau A− untuk memperkecil teks agar lebih nyaman dibaca.</p>
+      </article>
+      <article data-template-id="usage-step-6" class="canva-card rounded-2xl border border-sky-100 bg-[#f7fcff] p-5 shadow-sm" style="background: rgb(247, 252, 255);">
+       <div class="flex items-start justify-between gap-3"><span data-template-id="usage-step-6-number" class="canva-tag flex h-9 w-9 shrink-0 items-center justify-center rounded-full font-extrabold" style="background: rgb(247, 201, 72); color: rgb(87, 61, 0); font-weight: 800; font-style: normal; font-size: 18px;">6</span><span data-template-id="usage-step-6-icon" class="text-4xl" aria-hidden="true" style="font-weight: 400; font-style: normal; font-size: 18px;">📋</span>
+       </div>
+       <h3 data-template-id="usage-step-6-title" class="canva-text mt-4 font-extrabold" style="color: rgb(7, 59, 117); font-weight: 800; font-style: normal; font-size: 21px;">Simpan atau Hapus Hasil</h3>
+       <p data-template-id="usage-step-6-description" class="canva-text mt-2 text-sm leading-relaxed" style="color: rgb(69, 101, 126); font-weight: 400; font-style: normal; font-size: 14px; line-height: 1.5;">Gunakan tombol Salin Teks untuk menyalin hasil transkripsi. Gunakan Hapus Teks jika ingin memulai dari awal.</p>
+      </article>
+     </div>
+     <aside data-template-id="usage-tips" class="mt-6 rounded-2xl border-l-4 border-[#f7c948] bg-[#fff9e5] p-5" style="background: rgb(255, 249, 229);">
+      <h3 data-template-id="usage-tips-title" class="canva-text font-extrabold" style="color: rgb(118, 84, 0); font-weight: 800; font-style: normal; font-size: 21px;">TIPS AGAR HASIL TRANSKRIPSI LEBIH AKURAT</h3>
+      <ul class="mt-3 grid gap-2 text-sm leading-relaxed sm:grid-cols-2">
+       <li data-template-id="usage-tip-1" class="canva-text" style="color: rgb(69, 101, 126); font-weight: 400; font-style: normal; font-size: 18px;">• Gunakan aplikasi di tempat yang tidak terlalu bising.</li>
+       <li data-template-id="usage-tip-2" class="canva-text" style="color: rgb(69, 101, 126); font-weight: 400; font-style: normal; font-size: 18px;">• Berbicara dengan suara jelas dan kecepatan normal.</li>
+       <li data-template-id="usage-tip-3" class="canva-text" style="color: rgb(69, 101, 126); font-weight: 400; font-style: normal; font-size: 18px;">• Dekatkan perangkat dengan sumber suara.</li>
+       <li data-template-id="usage-tip-4" class="canva-text" style="color: rgb(69, 101, 126); font-weight: 400; font-style: normal; font-size: 18px;">• Gunakan Bahasa Indonesia yang jelas.</li>
+       <li data-template-id="usage-tip-5" class="canva-text" style="color: rgb(69, 101, 126); font-weight: 400; font-style: normal; font-size: 18px;">• Pastikan koneksi internet dan mikrofon berfungsi dengan baik.</li>
+      </ul>
+      <p data-template-id="usage-warning" class="canva-text mt-4 rounded-xl bg-white/70 p-3 text-sm font-bold leading-relaxed" style="color: rgb(87, 61, 0); font-weight: 400; font-style: normal; font-size: 18px;">Jika teks tidak muncul, periksa kembali izin mikrofon pada browser dan tekan Mulai Transkripsi kembali.</p>
+     </aside>
+    </section>
+    <section data-template-id="accessibility-card" class="canva-card soft-card mt-8 rounded-[1.75rem] p-6 sm:p-8" style="background: rgb(255, 255, 255);">
+     <div class="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
+      <div class="max-w-xl">
+       <div class="flex items-center gap-3">
+        <div class="rounded-xl bg-[#e4f7ed] p-3 text-[#198754]">
+         <i data-lucide="accessibility" width="27" height="27"></i>
+        </div>
+        <h2 data-template-id="accessibility-title" class="canva-text font-extrabold" style="color: rgb(7, 59, 117); font-weight: 800; font-style: normal; font-size: 27px;">Dirancang untuk Pembelajaran yang Lebih Setara</h2>
+       </div>
+       <p data-template-id="accessibility-description" class="canva-text mt-4 leading-relaxed" style="color: rgb(69, 101, 126); font-weight: 400; font-style: normal; font-size: 17px; line-height: 1.6;">Setiap informasi lisan dapat dihadirkan sebagai teks visual yang lebih mudah dibaca kembali. Fitur ini mendukung peserta didik tunarungu untuk mengikuti diskusi dan penjelasan pembelajaran ekosistem.</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 text-center">
+       <div data-template-id="flow-sound" class="canva-panel rounded-2xl px-4 py-4 font-extrabold" style="background: rgb(234, 246, 255); color: rgb(7, 59, 117); font-weight: 800; font-style: normal; font-size: 13px;">SUARA</div><i data-lucide="arrow-right" class="flow-arrow hidden sm:block" width="25" height="25"></i>
+       <div data-template-id="flow-ai" class="canva-panel rounded-2xl px-4 py-4 font-extrabold" style="background: rgb(228, 247, 237); color: rgb(20, 108, 67); font-weight: 800; font-style: normal; font-size: 13px;">AI SPEECH RECOGNITION</div><i data-lucide="arrow-right" class="flow-arrow hidden sm:block" width="25" height="25"></i>
+       <div data-template-id="flow-text" class="canva-panel rounded-2xl px-4 py-4 font-extrabold" style="background: rgb(255, 248, 219); color: rgb(118, 84, 0); font-weight: 800; font-style: normal; font-size: 13px;">TEKS</div><i data-lucide="arrow-right" class="flow-arrow hidden sm:block" width="25" height="25"></i>
+       <div data-template-id="flow-student" class="canva-panel rounded-2xl px-4 py-4 font-extrabold" style="background: rgb(234, 246, 255); color: rgb(7, 59, 117); font-weight: 800; font-style: normal; font-size: 13px;">DIBACA PESERTA DIDIK</div>
+      </div>
+     </div>
+    </section>
+    <section data-template-id="example-card" class="canva-card soft-card mt-10 rounded-[1.75rem] p-6 sm:p-8" style="background: rgb(255, 255, 255);">
+     <div class="flex flex-col gap-7 lg:flex-row">
+      <div class="flex-1"><span data-template-id="example-tag" class="canva-tag inline-flex rounded-full px-3 py-1 text-xs font-extrabold tracking-wider" style="background: rgb(234, 246, 255); color: rgb(11, 104, 188); font-weight: 800; font-style: normal; font-size: 12px;">CONTOH PENGGUNAAN EKOSISTEM</span>
+       <h2 data-template-id="example-title" class="canva-text mt-3 font-extrabold" style="color: rgb(7, 59, 117); font-weight: 800; font-style: normal; font-size: 27px;">Penjelasan Guru Menjadi Teks yang Dapat Dibaca</h2>
+       <div class="mt-5 rounded-2xl border-l-4 border-[#f7c948] bg-[#fff9e5] p-5">
+        <p data-template-id="teacher-quote-label" class="canva-text font-extrabold" style="color: rgb(118, 84, 0); font-weight: 800; font-style: normal; font-size: 15px;">Guru berbicara:</p>
+        <blockquote data-template-id="teacher-quote" class="canva-text mt-2 font-semibold leading-relaxed" style="color: rgb(86, 63, 9); font-weight: 600; font-style: normal; font-size: 18px; line-height: 1.5;">“Ekosistem adalah hubungan timbal balik antara makhluk hidup dengan lingkungan di sekitarnya.”</blockquote>
+       </div>
+      </div>
+      <div class="flex-1 rounded-2xl bg-[#edf8f1] p-5">
+       <p data-template-id="example-transcript-label" class="canva-text font-extrabold" style="color: rgb(20, 108, 67); font-weight: 800; font-style: normal; font-size: 15px;">Hasil transkripsi:</p>
+       <p data-template-id="example-transcript" class="canva-text mt-2 font-semibold leading-relaxed" style="color: rgb(35, 95, 67); font-weight: 600; font-style: normal; font-size: 18px; line-height: 1.5;">Ekosistem adalah hubungan timbal balik antara makhluk hidup dengan lingkungan di sekitarnya.</p>
+       <div class="mt-6 flex flex-wrap items-center justify-center gap-3 text-center text-sm font-extrabold"><span data-template-id="example-flow-teacher" class="canva-tag rounded-xl px-3 py-2" style="background: rgb(255, 255, 255); color: rgb(7, 59, 117); font-weight: 800; font-style: normal; font-size: 18px;">Guru berbicara</span> <i data-lucide="arrow-right" class="text-[#198754]" width="20" height="20"></i> <span data-template-id="example-flow-ai" class="canva-tag rounded-xl px-3 py-2" style="background: rgb(255, 255, 255); color: rgb(25, 135, 84); font-weight: 800; font-style: normal; font-size: 18px;">AI</span> <i data-lucide="arrow-right" class="text-[#198754]" width="20" height="20"></i> <span data-template-id="example-flow-student" class="canva-tag rounded-xl px-3 py-2" style="background: rgb(255, 255, 255); color: rgb(7, 59, 117); font-weight: 800; font-style: normal; font-size: 18px;">Peserta didik membaca teks</span>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section data-template-id="privacy-card" class="canva-card mt-8 rounded-[1.5rem] p-5 sm:p-6" style="background: linear-gradient(135deg, rgb(7, 59, 117), rgb(11, 104, 188));">
+     <div class="flex items-start gap-4">
+      <div class="rounded-xl bg-white/20 p-3 text-white">
+       <i data-lucide="shield-check" width="25" height="25"></i>
+      </div>
+      <div>
+       <h2 data-template-id="privacy-title" class="canva-text font-extrabold" style="color: rgb(255, 255, 255); font-weight: 800; font-style: normal; font-size: 27px;">Privasi dan Keamanan</h2>
+       <p data-template-id="privacy-description" class="canva-text mt-2 leading-relaxed" style="color: rgb(225, 242, 255); font-weight: 400; font-style: normal; font-size: 16px; line-height: 1.6;">Audio hanya digunakan selama proses pengenalan suara berlangsung. Aplikasi ini tidak menyimpan rekaman suara, sehingga pembelajaran dapat digunakan dengan lebih aman dan nyaman.</p>
+      </div>
+     </div>
+    </section>
+   </main>
+   <footer data-template-id="footer-section" class="canva-footer w-full px-4 py-8 text-center sm:px-6" style="background: rgb(5, 43, 86);">
+    <div class="content-width">
+     <img data-template-id="uny-logo-footer" loading="lazy" class="canva-image mx-auto mb-3 h-10 w-10 rounded-xl object-contain bg-white p-1" src="https://uny.ac.id/sites/default/files/inline-images/logo-uny.png" alt="Logo resmi Universitas Negeri Yogyakarta">
+     <p data-template-id="footer-university" class="canva-text font-extrabold tracking-wide" style="color: rgb(255, 255, 255); font-weight: 800; font-style: normal; font-size: 15px;">UNIVERSITAS NEGERI YOGYAKARTA</p>
+     <p data-template-id="footer-module" class="canva-text mt-1 font-semibold" style="color: rgb(204, 233, 255); font-weight: 600; font-style: normal; font-size: 14px;">E-Module Ekosistem SMA Kelas X</p>
+     <p data-template-id="footer-ai" class="canva-text mt-2 text-sm" style="color: rgb(159, 203, 233); font-weight: 400; font-style: normal; font-size: 13px;">Berbantuan Artificial Intelligence untuk Peserta Didik Tunarungu</p>
+    </div>
+   </footer>
+  </div>
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) { lucide.createIcons(); }
+
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const startButton = document.getElementById("start-button");
+      const stopButton = document.getElementById("stop-button");
+      const transcriptOutput = document.getElementById("transcript-output");
+      const statusText = document.getElementById("status-text");
+      const miniStatus = document.getElementById("mini-status");
+      const durationValue = document.getElementById("duration-value");
+      const wordCount = document.getElementById("word-count");
+      const permissionMessage = document.getElementById("permission-message");
+      const toast = document.getElementById("toast");
+      const dots = document.getElementById("listening-dots");
+      const transcriptionCard = document.getElementById("transcription-card");
+      const statusSubtext = document.getElementById("status-subtext");
+      const activeIndicator = document.getElementById("active-indicator");
+      const startIdleLabel = document.querySelector('[data-template-id="start-label-idle"]');
+      const startActiveLabel = document.querySelector('[data-template-id="start-label-active"]');
+      const clearConfirmation = document.getElementById("clear-confirmation");
+
+      let recognition;
+      let shouldListen = false;
+      let isRecognizing = false;
+      let finalTranscript = "";
+      let interimTranscript = "";
+      let timerId = null;
+      let seconds = 0;
+      let fontSize = 22;
+      let toastTimer = null;
+
+      function setStatus(message, shortMessage, active) {
+        statusText.textContent = active ? "🟢 MIKROFON AKTIF" : (shortMessage === "Dihentikan" ? "⚪ TRANSKRIPSI DIHENTIKAN" : message);
+        miniStatus.textContent = shortMessage;
+        statusSubtext.textContent = active ? "Sedang mengubah suara menjadi teks..." : "Siap mengubah suara menjadi teks.";
+        startIdleLabel.classList.toggle("hidden", active);
+        startActiveLabel.classList.toggle("hidden", !active);
+        activeIndicator.classList.toggle("hidden", !active);
+        dots.classList.toggle("hidden", !active);
+        dots.classList.toggle("flex", active);
+        transcriptionCard.classList.toggle("listening", active);
+      }
+
+      function showMessage(message) {
+        permissionMessage.textContent = message;
+        permissionMessage.classList.remove("hidden");
+      }
+
+      function hideMessage() {
+        permissionMessage.classList.add("hidden");
+      }
+
+      function renderTranscript() {
+        const combined = (finalTranscript + (interimTranscript ? (finalTranscript ? " " : "") + interimTranscript : "")).trim();
+        transcriptOutput.textContent = combined || "Hasil ucapan akan muncul di sini...";
+        transcriptOutput.style.color = combined ? "#193b57" : "#7890a4";
+      }
+
+      function updateWordCount() {
+        const words = finalTranscript.trim() ? finalTranscript.trim().split(/\s+/).filter(Boolean).length : 0;
+        wordCount.textContent = words;
+      }
+
+      function formatDuration(totalSeconds) {
+        const minutes = Math.floor(totalSeconds / 60).toString().padStart(2, "0");
+        const secs = (totalSeconds % 60).toString().padStart(2, "0");
+        return minutes + ":" + secs;
+      }
+
+      function startTimer() {
+        clearInterval(timerId);
+        timerId = setInterval(() => {
+          seconds += 1;
+          durationValue.textContent = formatDuration(seconds);
+        }, 1000);
+      }
+
+      function stopTimer() {
+        clearInterval(timerId);
+        timerId = null;
+      }
+
+      function notify(message) {
+        clearTimeout(toastTimer);
+        toast.textContent = message;
+        toast.classList.remove("hidden");
+        toast.classList.add("inline-flex");
+        toastTimer = setTimeout(() => {
+          toast.classList.add("hidden");
+          toast.classList.remove("inline-flex");
+        }, 3000);
+      }
+
+      function stopRecognition() {
+        shouldListen = false;
+        stopTimer();
+        if (recognition && isRecognizing) recognition.stop();
+        isRecognizing = false;
+        setStatus("⚪ Status: Transkripsi dihentikan", "Dihentikan", false);
+        startButton.disabled = false;
+        stopButton.disabled = true;
+      }
+
+      function setupRecognition() {
+        recognition = new SpeechRecognition();
+        recognition.lang = "id-ID";
+        recognition.continuous = true;
+        recognition.interimResults = true;
+
+        recognition.onstart = () => {
+          isRecognizing = true;
+          hideMessage();
+          setStatus("🟢 Status: Sedang mendengarkan...", "Mendengarkan", true);
+          startButton.disabled = true;
+          stopButton.disabled = false;
+          startTimer();
+        };
+
+        recognition.onresult = (event) => {
+          interimTranscript = "";
+          for (let i = event.resultIndex; i < event.results.length; i += 1) {
+            const phrase = event.results[i][0].transcript.trim();
+            if (event.results[i].isFinal) {
+              finalTranscript = (finalTranscript + " " + phrase).trim();
+            } else {
+              interimTranscript += phrase + " ";
+            }
+          }
+          interimTranscript = interimTranscript.trim();
+          renderTranscript();
+          updateWordCount();
+        };
+
+        recognition.onerror = (event) => {
+          isRecognizing = false;
+          if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+            shouldListen = false;
+            stopTimer();
+            setStatus("🔴 Status: Mikrofon atau Speech Recognition mengalami masalah", "Izin ditolak", false);
+            showMessage("Mikrofon tidak dapat digunakan karena izin akses ditolak.");
+            startButton.disabled = false;
+            stopButton.disabled = true;
+            return;
+          }
+          if (event.error === "no-speech") return;
+          setStatus("🔴 Status: Mikrofon atau Speech Recognition mengalami masalah", "Terjadi masalah", false);
+          showMessage("Mikrofon atau Speech Recognition mengalami masalah. Silakan coba kembali.");
+        };
+
+        recognition.onend = () => {
+          isRecognizing = false;
+          if (shouldListen) {
+            setTimeout(() => {
+              if (shouldListen && !isRecognizing) {
+                try { recognition.start(); } catch (error) { /* start can be temporarily unavailable */ }
+              }
+            }, 450);
+          }
+        };
+      }
+
+      async function startTranscription() {
+        if (!SpeechRecognition) {
+          setStatus("🔴 Status: Mikrofon atau Speech Recognition mengalami masalah", "Tidak didukung", false);
+          showMessage("Browser ini belum mendukung fitur Speech-to-Text. Silakan gunakan browser yang mendukung Speech Recognition seperti Google Chrome.");
+          return;
+        }
+
+        hideMessage();
+        try {
+          if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            stream.getTracks().forEach(track => track.stop());
+          } else {
+            showMessage("Akses mikrofon belum diberikan. Silakan izinkan penggunaan mikrofon pada browser.");
+            return;
+          }
+        } catch (error) {
+          setStatus("🔴 Status: Mikrofon atau Speech Recognition mengalami masalah", "Izin diperlukan", false);
+          showMessage(error && error.name === "NotAllowedError"
+            ? "Mikrofon tidak dapat digunakan karena izin akses ditolak."
+            : "Akses mikrofon belum diberikan. Silakan izinkan penggunaan mikrofon pada browser.");
+          return;
+        }
+
+        if (!recognition) setupRecognition();
+        shouldListen = true;
+        try {
+          recognition.start();
+        } catch (error) {
+          if (!isRecognizing) {
+            showMessage("Mikrofon atau Speech Recognition mengalami masalah. Silakan coba kembali.");
+          }
+        }
+      }
+
+      startButton.addEventListener("click", startTranscription);
+      stopButton.addEventListener("click", stopRecognition);
+
+      document.getElementById("clear-button").addEventListener("click", () => {
+        clearConfirmation.classList.remove("hidden");
+        document.getElementById("clear-confirm-button").focus();
+      });
+      document.getElementById("clear-cancel-button").addEventListener("click", () => clearConfirmation.classList.add("hidden"));
+      document.getElementById("clear-confirm-button").addEventListener("click", () => {
+        finalTranscript = "";
+        interimTranscript = "";
+        renderTranscript();
+        updateWordCount();
+        clearConfirmation.classList.add("hidden");
+        notify("Teks telah dihapus.");
+      });
+
+      document.getElementById("copy-button").addEventListener("click", async () => {
+        if (!finalTranscript.trim()) {
+          notify("Belum ada teks untuk disalin.");
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(finalTranscript.trim());
+          notify("Teks berhasil disalin.");
+        } catch (error) {
+          const helper = document.createElement("textarea");
+          helper.value = finalTranscript.trim();
+          helper.style.position = "fixed";
+          helper.style.opacity = "0";
+          document.body.appendChild(helper);
+          helper.select();
+          document.execCommand("copy");
+          helper.remove();
+          notify("Teks berhasil disalin.");
+        }
+      });
+
+      function applyFontSize() {
+        transcriptOutput.style.fontSize = fontSize + "px";
+      }
+
+      document.getElementById("increase-font").addEventListener("click", () => {
+        fontSize = Math.min(fontSize + 2, 36);
+        applyFontSize();
+      });
+
+      document.getElementById("decrease-font").addEventListener("click", () => {
+        fontSize = Math.max(fontSize - 2, 20);
+        applyFontSize();
+      });
+
+      document.getElementById("normal-font").addEventListener("click", () => {
+        fontSize = 22;
+        applyFontSize();
+      });
+
+      stopButton.disabled = true;
+      renderTranscript();
+
+      if (!SpeechRecognition) {
+        showMessage("Browser ini belum mendukung fitur Speech-to-Text. Silakan gunakan browser yang mendukung Speech Recognition seperti Google Chrome.");
+      }
+    });
+  </script>
+ 
+</body></html>
